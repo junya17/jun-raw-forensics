@@ -1,0 +1,6 @@
+rawpy==0.28.0
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.2
+pillow==13.0.0
+tifffile==2026.3.3
