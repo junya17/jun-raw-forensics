@@ -1,7 +1,6 @@
 # JUN RAW FORENSICS
 
-A research-oriented RAW image forensic analysis engine
-based on sensor physics, statistics, and signal processing.
+A command-line tool for inspecting the sensor data inside a camera RAW file. It reports what it measures and checks whether the source file changed during analysis. It does **not** determine whether an image is authentic, edited, or AI-generated.
 
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
@@ -16,6 +15,35 @@ characteristics of RAW image sensor data.
 Unlike conventional metadata inspection tools, this project
 analyzes the underlying sensor measurements to explore
 potential indicators of image manipulation and synthetic data.
+
+## Try it with one RAW file
+
+Requires Python 3.11 or later. Start with a RAW file you shot yourself, such as a Sony `.ARW`. The commands below use macOS or Linux.
+
+```bash
+git clone https://github.com/junya17/jun-raw-forensics.git
+cd jun-raw-forensics
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m jun_raw_forensics analyze "/path/to/your-photo.ARW" --output report.json
+```
+
+Replace the input path with your own file. Choose a new output name if `report.json` already exists. Use `--json` instead of `--output report.json` to print the report to the terminal.
+
+### How to read the result
+
+This is an illustrative excerpt of the terminal summary, not a measurement from a real photograph:
+
+```text
+Source unchanged: True
+Authenticity: NOT_EVALUATED
+Status: PASS
+```
+
+- **Source unchanged:** The SHA-256 checksums taken before and after analysis match. This does not tell you what happened to the file before analysis.
+- **Authenticity:** No verdict was made. Unusual statistics alone do not prove manipulation.
+- **Status:** `PASS` describes the analysis run, not the authenticity of the photo. See `analyses` in the JSON for the individual results.
 
 ## Analysis Modules
 
@@ -46,40 +74,6 @@ flowchart TD
     H --> I[JSON Forensic Report]
     B --> J[SHA-256 Integrity Verification]
     J --> I
-```
-
-## Installation
-
-Requires Python 3.11 or later.
-
-```bash
-git clone https://github.com/junya17/jun-raw-forensics.git
-cd jun-raw-forensics
-
-python3 -m venv .venv
-source .venv/bin/activate
-
-python -m pip install -r requirements.txt
-```
-
-## Usage
-
-Analyze a RAW image:
-
-```bash
-python -m jun_raw_forensics analyze sample.ARW
-```
-
-Display JSON results:
-
-```bash
-python -m jun_raw_forensics analyze sample.ARW --json
-```
-
-Export a forensic report:
-
-```bash
-python -m jun_raw_forensics analyze sample.ARW --output report.json
 ```
 
 ## Integrity and Safety
