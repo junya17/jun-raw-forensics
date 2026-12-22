@@ -8,6 +8,16 @@ based on sensor physics, statistics, and signal processing.
 ![Tests](https://img.shields.io/badge/tests-71%20passed-brightgreen)
 ![Status](https://img.shields.io/badge/status-research-orange)
 
+## What you can investigate
+
+- Compare sensor-level distributions, quantization patterns, spatial correlations and frequency content across RAW images.
+- Export a machine-readable JSON report for reproducible experiments.
+- Explore statistical indicators of unusual sensor data rather than rely only on EXIF metadata.
+
+**Research prototype:** the tool does not classify an image as authentic, manipulated or AI-generated. Interpretation requires suitable reference samples and independent validation. Use a trusted sample or an isolated environment when decoding untrusted RAW files.
+
+[Installation](#installation) · [CLI examples](#usage) · [Analysis modules](#analysis-modules) · [Limitations](#limitations)
+
 ## Overview
 
 JUN RAW FORENSICS investigates the statistical and physical
@@ -131,3 +141,9 @@ sensor physics, and computational imaging.
 
 This project is licensed under the MIT License.
 See [LICENSE](LICENSE) for details.
+
+## Feedback and related projects
+
+Bug reports, reproducible experiments and technical feedback are welcome via [GitHub Issues](https://github.com/junya17/jun-raw-forensics/issues). Please avoid including private images, credentials, network identifiers or other sensitive data in public reports.
+
+Explore more technical projects on [Junya Taniguchi's GitHub profile](https://github.com/junya17).
